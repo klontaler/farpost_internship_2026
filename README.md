@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# Тестовое на практику Farpost 2026 Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Примечание
+- Выполнил базовое задание
+- Стейт менеджер посчитал излишним для проекта
+- CSS использовал модулями, для CitySelector не разделял, тк там исключительно логическое, а не стилистическое разделение на компоненты
+- Реализовал жест назад на мобилке
+- Написал тесты, покрытие >80%
+- Собрал docker
+- Реализовал выбор страны для мобилки
+- Не успел реализовать выбор страны для десктопа, если кука выбрана не Россия, необходимо сделать одно из:
+  - очистить куки
+  - выбрать другую страну через мобильную версию
+  - изменить куки через инструменты разработчика  
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- TypeScript
+- Vite
+- CSS Modules
+- Vitest + React Testing Library
+- Docker
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Development
+Local access
+```bash
+npm run dev
 ```
+LAN access
+```bash
+npm run dev -- --host
+```
+
+
+## Build
+
+```bash
+npm run build
+```
+
+## Tests
+
+```bash
+npm run test        # Run once
+npm run test:watch  # Watch mode
+npm run test:coverage  # Coverage report
+```
+
+## Docker
+
+```bash
+make build && make run
+```
+
+Or manually:
+
+```bash
+docker build -t farpost-city-selector . && docker run -d -p 8080:80 --name farpost-city-selector farpost-city-selector
+```
+
+## Makefile
+
+```bash
+make help       # Show available commands
+make build      # Build Docker image
+make run        # Run container
+make stop       # Stop container
+make clean      # Remove container and image
+make rebuild    # Rebuild and run
+make logs       # Show logs
+```
+
+
+
+---
+made by Ivan Kolupaev

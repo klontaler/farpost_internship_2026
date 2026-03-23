@@ -1,0 +1,38 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.triggerRow {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+
+.triggerButton {
+  border: none;
+  border-radius: 4px;
+  padding: .5em 1.2em;
+  background: #FFF2E8;
+  color: #F66303;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.triggerButton:hover {
+  background: #ffdfc7;
+}
+
+.selectedCityText {
+  color: #1E1E1E;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .triggerRow {
+    flex-direction: column;
+    gap: 1em;
+  }
+}

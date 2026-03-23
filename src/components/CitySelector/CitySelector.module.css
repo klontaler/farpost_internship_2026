@@ -1,0 +1,188 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  width: 960px;
+  height: 644px;
+  border-radius: 12px;
+  background: #f7f7f7;
+  box-shadow: 0 20px 80px #00265A0D;
+  padding: 1.5em;
+  display: flex;
+  flex-direction: column;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  border: none;
+  background: transparent;
+  color: #0052C2;
+  font-size: 1em;
+  padding: 16px 12px;
+  cursor: pointer;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 24px;
+  min-height: 0;
+  flex: 1;
+}
+
+.column {
+  min-height: 0;
+  max-height: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.itemButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 10px;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 12px;
+  background: transparent;
+  color: #0052C2;
+  font-size: 1em;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.itemButton:hover, .backButton:hover {
+  background: #eaeaea;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.separator {
+  margin: 14px 0;
+  border: none;
+  border-top: 1px solid #DDDDDD;
+}
+
+.cityList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.cityItemButton {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  text-align: left;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 12px;
+  background: transparent;
+  color: #0052C2;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.cityItemButton:hover {
+  background: #ececec;
+}
+
+.cityLetter {
+  color: #999999;
+}
+
+.cityButtonBold {
+  font-weight: 700;
+}
+
+.noData {
+  margin: 16px 0 0;
+  color: #999999;
+}
+
+.mobileBody {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #0052C2;
+}
+
+.mobileSearchList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.mobileSearchItemButton {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 2px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+}
+
+.mobileSearchItemButton:hover {
+  background: #ececec;
+}
+
+.mobileSearchCity {
+  color: #2462c5;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mobileSearchRegion {
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.itemButtonActive {
+  background: #FFEFBA;
+  color: #4A4A4A;
+}
+
+@media (max-width: 1024px) {
+  .overlay {
+    align-items: stretch;
+  }
+
+  .modal {
+    width: 100dvw;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .itemButton {
+    border-radius: 0;
+  }
+}
